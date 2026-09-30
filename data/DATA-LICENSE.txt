@@ -1,0 +1,15 @@
+The Absence Index, release 2026-09
+
+data/index-2026-09.json is derived from the Absence Index release 2026-09, published by
+Broadcastwell LLC under the Creative Commons Attribution 4.0 International license
+(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+Attribution: The Absence Index, 2026-09, Broadcastwell. DOI 10.5281/zenodo.22907695.
+Permanent record: https://index.broadcastwell.com/releases/2026-09/
+Release files: https://index.broadcastwell.com/data/release-2026-09.json and one CSV per
+category at https://index.broadcastwell.com/data/
+
+Changes from the release files: the fields the extension shows were selected and
+reshaped; every figure is copied unchanged.
+
+Observed answers on stated dates, not a ranking. This is not a judgment of product quality.

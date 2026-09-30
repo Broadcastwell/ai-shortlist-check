@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=380">
+<title>AI Shortlist Check by Broadcastwell</title>
+<link rel="preload" href="fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="popup.css">
+<script type="module" src="popup.js"></script>
+</head>
+<body>
+<div class="app" id="app" hidden>
+  <header class="top">
+    <img class="mark" src="icons/icon-48.png" width="24" height="24" alt="">
+    <div class="brand">
+      <h1 class="brand-name">AI Shortlist Check</h1>
+      <p class="brand-sub">by Broadcastwell</p>
+    </div>
+    <p class="release">Index 2026-09</p>
+  </header>
+
+  <div class="search" role="search">
+    <label class="sr-only" for="q">Search 286 vendors</label>
+    <div class="field">
+      <span class="glass" aria-hidden="true"></span>
+      <input id="q" type="search" placeholder="Search 286 vendors" autocomplete="off" spellcheck="false"
+        role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="results">
+    </div>
+    <p class="results-note" id="results-note" aria-live="polite"></p>
+    <ul class="results" id="results" role="listbox" aria-label="Matching vendors" hidden></ul>
+  </div>
+
+  <main class="view" id="view"></main>
+
+  <section class="buy" aria-label="Category Audit">
+    <a class="btn-primary" id="buy" href="https://broadcastwell.com/buy/audit" target="_blank" rel="noopener">Get the $490 Category Audit</a>
+    <a class="free" id="free" href="https://audit.broadcastwell.com/" target="_blank" rel="noopener">Free 10-question check (one engine)</a>
+  </section>
+
+  <footer class="foot">
+    <p>The Absence Index, 2026-09. Five engines: ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode. Answers captured 22 to 23 September 2026. Method v1.1.</p>
+    <p class="disclaimer">Observed answers on stated dates, not a ranking. This is not a judgment of product quality.</p>
+    <nav class="foot-links" aria-label="About the data">
+      <a id="method" href="https://index.broadcastwell.com/method.html" target="_blank" rel="noopener">Method</a>
+      <a id="data" href="https://index.broadcastwell.com/releases/2026-09/" target="_blank" rel="noopener">Data (CC BY 4.0)</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

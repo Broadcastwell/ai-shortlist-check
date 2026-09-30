@@ -1,0 +1,18 @@
+{
+  "name": "ai-shortlist-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AI Shortlist Check by Broadcastwell: the Absence Index record of the software company whose website you are viewing.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test --test-concurrency=1",
+    "build:data": "node scripts/build-data.mjs",
+    "build:icons": "node scripts/build-icons.mjs",
+    "package": "node scripts/package.mjs",
+    "assets": "node scripts/store-assets.mjs"
+  },
+  "engines": {
+    "node": ">=22.2"
+  }
+}
