@@ -6,6 +6,8 @@ Click the toolbar icon on a software company's site. If the company is one of th
 
 Observed answers on stated dates, not a ranking. This is not a judgment of product quality.
 
+Does AI name your company when buyers ask? [Check my company, free](https://app.broadcastwell.com/start?utm_source=github&utm_medium=social&utm_campaign=organic-dec26). We ask AI engines three questions your buyers ask. No card and no account needed.
+
 ## Privacy
 
 - One permission: `activeTab`. The extension reads the address of the current tab only when you click its icon.
