@@ -1,6 +1,6 @@
 {
   "name": "ai-shortlist-check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "AI Shortlist Check by Broadcastwell: the Absence Index record of the software company whose website you are viewing.",
   "type": "module",

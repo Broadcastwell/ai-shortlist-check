@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { figure, freeCheckUrl, kOfN, namedMost, search, wilson, withUtm, LINKS, UTM } from '../lib/format.js';
+import { figure, freeCheckUrl, kOfN, namedMost, search, wilson, withUtm, LINKS, UTM, NAME_STANDS, OTHER_MEANING, nameNote } from '../lib/format.js';
 
 const data = JSON.parse(readFileSync(new URL('../data/index-2026-09.json', import.meta.url)));
 const rec = (v, c) => data.records.find((r) => r.vendorSlug === v && r.categorySlug === c);
@@ -23,6 +23,32 @@ test('Wilson interval edges stay inside 0 to 100 percent', () => {
   assert.equal(Math.round(all.low * 10) / 10, 79.6);
 });
 
+test('a vendor whose name is also an ordinary word says in how many answers the name stands', () => {
+  for (const key of Object.keys(NAME_STANDS)) {
+    const [vendor, category] = key.split('/'), r = rec(vendor, category);
+    assert.ok(r, key);
+    const [name, stands] = NAME_STANDS[key];
+    assert.ok(r.vendor.includes(name), key);
+    assert.ok(stands > r.named.k && stands <= r.named.n, key);
+    assert.ok(nameNote(r).startsWith(`The name ${name} stands in ${stands} of the ${r.named.n} answers. Our published rule counts ${r.named.k} of them.`), key);
+  }
+  assert.equal(nameNote(rec('procore', 'construction-project-management')), '');
+});
+
+test('a count that holds answers about something else says how many', () => {
+  assert.equal(Object.keys(OTHER_MEANING).length, 7);
+  for (const key of Object.keys(OTHER_MEANING)) {
+    const [vendor, category] = key.split('/'), r = rec(vendor, category);
+    assert.ok(r, key);
+    const [others, counted] = OTHER_MEANING[key];
+    assert.equal(counted, r.named.k, key);
+    assert.ok(others > 0 && others < counted, key);
+    assert.equal(NAME_STANDS[key], undefined, key);
+  }
+  assert.equal(nameNote(rec('curve-dental', 'dental-practice-management')), '20 of these 115 answers use curve as an ordinary word.');
+  assert.equal(nameNote(rec('covetrus-pulse', 'veterinary-practice-management')), "1 of these 45 answers means another company's product called PULSE.");
+});
+
 test('named most lists three others in the Index order', () => {
   const construction = cat('construction-project-management');
   assert.deepEqual(namedMost(construction, 'raken').map((v) => v.vendor), ['Procore', 'Buildertrend', 'Contractor Foreman']);
@@ -35,8 +61,9 @@ test('named most lists three others in the Index order', () => {
   }
 });
 
-test('links carry the extension label, except checkout', () => {
-  assert.equal(LINKS.audit, 'https://broadcastwell.com/buy/audit');
+test('every link carries the extension label', () => {
+  assert.equal(LINKS.freeCheck, 'https://app.broadcastwell.com/start');
+  assert.equal('audit' in LINKS, false);
   const u = new URL(withUtm(LINKS.method));
   assert.deepEqual(Object.fromEntries(u.searchParams), UTM);
   assert.equal(new URL(freeCheckUrl('example.com')).searchParams.get('site'), 'example.com');

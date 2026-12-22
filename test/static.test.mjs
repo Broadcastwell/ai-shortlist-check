@@ -71,7 +71,7 @@ test('imports are local modules and the bundled data only', () => {
   assert.deepEqual([...new Set(imports)].sort(), ['./data/index-2026-09.json', './lib/format.js', './lib/match.js']);
 });
 
-test('copy rules: no banned strings, no dashes, only the $490 price, engines in full', () => {
+test('copy rules: no banned strings, no dashes, no price, no old offer, engines in full', () => {
   const problems = [];
   for (const [file, text] of userFacing()) for (const p of copyProblems(text)) problems.push(`${file}: ${p} in "${String(text).slice(0, 80)}"`);
   assert.deepEqual(problems, []);
@@ -80,7 +80,7 @@ test('copy rules: no banned strings, no dashes, only the $490 price, engines in 
 test('exactly one filled button, in the markup every view shares', () => {
   assert.equal((html.match(/btn-primary/g) || []).length, 1);
   for (const f of SHIP.filter((x) => x.endsWith('.js'))) assert.doesNotMatch(read(f), /btn-primary/, f);
-  assert.match(html, /class="btn-primary"[^>]*href="https:\/\/broadcastwell\.com\/buy\/audit"[^>]*>Get the \$490 Category Audit</);
+  assert.match(html, /class="btn-primary"[^>]*href="https:\/\/app\.broadcastwell\.com\/start"[^>]*>Check my company, free</);
 });
 
 test('the disclaimer and the five engines are in the footer every view shares', () => {

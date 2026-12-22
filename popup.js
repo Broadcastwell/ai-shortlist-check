@@ -5,7 +5,7 @@
 
 import data from './data/index-2026-09.json' with { type: 'json' };
 import { hostFromUrl, matchHost, domainIndex } from './lib/match.js';
-import { figure, kOfN, namedMost, withUtm, freeCheckUrl, search, LINKS } from './lib/format.js';
+import { figure, kOfN, nameNote, namedMost, withUtm, freeCheckUrl, search, LINKS } from './lib/format.js';
 
 const RESULT_LIMIT = 40;
 const categories = new Map(data.categories.map((c) => [c.slug, c]));
@@ -17,7 +17,7 @@ const view = $('view');
 const input = $('q');
 const results = $('results');
 const note = $('results-note');
-const free = $('free');
+const check = $('check');
 
 // Builds DOM nodes with textContent and setAttribute only; no HTML strings are ever parsed.
 function el(tag, props = {}, ...children) {
@@ -65,6 +65,7 @@ function card(r) {
     el('h2', { class: 'vendor', id, text: r.vendor }),
     el('p', { class: 'category', text: r.category }),
     measure('Named', r.named, false),
+    nameNote(r) && el('p', { class: 'name-note', text: nameNote(r) }),
     measure('Vendor domain cited', r.cited, true),
     el('div', { class: 'others' },
       el('h3', { class: 'others-label', text: 'Named most in this category' }),
@@ -77,9 +78,9 @@ function card(r) {
     }));
 }
 
+// The site travels along only where the Index does not hold it: /start then shows it in a box the reader can change.
 function setFree(host) {
-  free.href = freeCheckUrl(host);
-  free.textContent = host ? `Free 10-question check (one engine) for ${host}` : 'Free 10-question check (one engine)';
+  check.href = freeCheckUrl(host);
 }
 
 function show(mode, ...nodes) {
@@ -101,7 +102,7 @@ function absentView(host) {
     el('p', { class: 'absent' },
       el('span', { class: 'host', text: host }),
       ` is not in the ${data.release.id} Absence Index (${data.release.categories} categories, ${data.release.vendors} vendors).`),
-    el('p', { class: 'absent-next', text: `Run the Free 10-question check (one engine) for this site below, or search the ${data.release.vendors} vendors above.` }));
+    el('p', { class: 'absent-next', text: `Is this your company? The free check below asks AI engines about it now. Or search the ${data.release.vendors} vendors above.` }));
 }
 
 function searchHome() {
@@ -205,7 +206,6 @@ async function currentTabUrl() {
 function applyLinks() {
   $('method').href = withUtm(LINKS.method);
   $('data').href = withUtm(LINKS.data);
-  $('buy').href = LINKS.audit;
 }
 
 async function start() {

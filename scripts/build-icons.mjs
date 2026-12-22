@@ -1,5 +1,5 @@
-// Development only: builds icons/icon-{16,32,48,128}.png from the existing Broadcastwell navy
-// "B" mark (source/brand/favicon-*.png, the site's own favicon set). Nothing is redrawn: the
+// Development only: builds icons/icon-{16,32,48,128}.png from the Broadcastwell
+// mark (source/brand/favicon-*.png, the site's own favicon set). Nothing is redrawn: the
 // 16 and 32 px files are copied as published, 48 px is downscaled from the 512 px file, and
 // 128 px holds the 512 px mark downscaled to 96 px on a transparent 128 px canvas, as the
 // Chrome Web Store recommends.

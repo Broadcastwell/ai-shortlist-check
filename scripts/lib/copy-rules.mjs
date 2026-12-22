@@ -6,7 +6,8 @@ const EM_DASH = String.fromCharCode(0x2014);
 
 export const DISCLAIMER = 'Observed answers on stated dates, not a ranking. This is not a judgment of product quality.';
 export const ENGINES = 'ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode';
-export const FREE_CHECK = 'Free 10-question check (one engine)';
+export const FREE_CHECK = 'Check my company, free';
+export const FREE_CHECK_NOTE = 'We ask AI engines three questions your buyers ask. No card and no account needed.';
 
 const BANNED = [
   [/free audit/i, '"free audit"'],
@@ -25,6 +26,9 @@ const BANNED = [
   [/\bgemini\b/i, '"Gemini"'],
 ];
 
+// What we no longer sell or run. None of it may come back into the popup, the README or the store texts.
+const OLD = [[/category audit/i, '"Category Audit"'], [/10-question/i, '"10-question"'], [/\(one engine\)/i, '"(one engine)"'], [/\/buy\/audit|audit\.broadcastwell\.com/i, 'an old address']];
+
 // Returns a list of problems for one piece of user-facing text.
 export function copyProblems(text) {
   const problems = [];
@@ -35,13 +39,11 @@ export function copyProblems(text) {
   for (const [re, label] of BANNED) if (re.test(t)) problems.push(`banned ${label}`);
   const unranked = t.split('not a ranking').join('');
   if (/\brank(s|ed|ing|ings)?\b/i.test(unranked)) problems.push('rank wording outside the disclaimer');
-  for (const m of t.matchAll(/\$\s?[0-9][0-9,]*/g)) if (m[0] !== '$490') problems.push(`price ${m[0]}`);
+  for (const m of t.matchAll(/\$\s?[0-9][0-9,]*/g)) problems.push(`price ${m[0]}`);
   if (/Google AI(?! Overviews)(?! Mode)/.test(t)) problems.push('"Google AI" not named in full');
   if (/(?<!Google )AI (Overviews|Mode)/.test(t)) problems.push('AI Overviews or AI Mode without "Google"');
-  for (const m of t.matchAll(/free\s+(10-question\s+)?(check|audit|scan|tool|report|test)/gi)) {
-    const at = m.index;
-    if (t.slice(at, at + FREE_CHECK.length) !== FREE_CHECK) problems.push(`free tool not named "${FREE_CHECK}"`);
-  }
+  for (const m of t.matchAll(/free\s+(\S*question\s+)?(audit|scan|tool|report|test)/gi)) problems.push(`"${m[0]}" is not our free check`);
+  for (const [re, label] of OLD) if (re.test(t)) problems.push(`old offer ${label}`);
   return problems;
 }
 

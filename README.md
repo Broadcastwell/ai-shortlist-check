@@ -2,7 +2,7 @@
 
 A free Chrome extension that shows the Absence Index record of the software company whose website you are viewing.
 
-Click the toolbar icon on a software company's site. If the company is one of the 286 vendors in the Absence Index (release 2026-09), you see how many of up to 150 answers from ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode named it, how often its own domain was cited, and which vendors were named most in its category. Every figure shows its base and its Wilson 95% interval, exactly as the Index publishes it. If the company is not in the Index, one click opens the Free 10-question check (one engine) for that site. You can also search all 286 vendors from any page.
+Click the toolbar icon on a software company's site. If the company is one of the 286 vendors in the Absence Index (release 2026-09), you see how many of up to 150 answers from ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode named it, how often its own domain was cited, and which vendors were named most in its category. Every figure shows its base and its Wilson 95% interval, exactly as the Index publishes it. If it is your company, one click opens our free check: we ask AI engines three questions your buyers ask, and you read every answer in full. No card and no account needed. You can also search all 286 vendors from any page.
 
 Observed answers on stated dates, not a ranking. This is not a judgment of product quality.
 
@@ -13,7 +13,7 @@ Does AI name your company when buyers ask? [Check my company, free](https://app.
 - One permission: `activeTab`. The extension reads the address of the current tab only when you click its icon.
 - It compares that address with a vendor list that ships inside the extension. It stores nothing and sends nothing anywhere.
 - No account, no analytics, no cookies, no remote code, no background script, no content script.
-- Links to broadcastwell.com and the Index carry `utm_source=chrome_extension` so Broadcastwell can see that a visit came from the extension. The label holds no personal data. The checkout link carries no label.
+- Links to broadcastwell.com and the Index carry `utm_source=chrome_extension` so Broadcastwell can see that a visit came from the extension. The label holds no personal data. When the site you are on is not in the Index, the free check link also carries its hostname, so the form opens with it filled in.
 
 The full privacy policy is at https://broadcastwell.com/ai-shortlist-check#privacy. Questions: hello@broadcastwell.com.
 
@@ -42,4 +42,4 @@ npm run package
 
 Code: MIT, see `LICENSE`. Data: CC BY 4.0, Broadcastwell, see `data/DATA-LICENSE.txt`. Fonts: Geist and Geist Mono under the SIL Open Font License 1.1, see `fonts/OFL.txt`.
 
-Broadcastwell measures whether AI engines name a company when buyers ask for a shortlist, and shows who is named instead. https://broadcastwell.com
+Broadcastwell is AI visibility software for companies. We ask five AI engines the questions your buyers ask, keep every answer, and write the page for each question that leaves you out. https://broadcastwell.com

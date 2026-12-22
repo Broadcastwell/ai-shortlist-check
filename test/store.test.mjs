@@ -7,11 +7,10 @@ import { readPng } from '../scripts/lib/png.mjs';
 
 const listing = (f) => new URL(`../../../LISTING/${f}`, import.meta.url);
 const IMAGES = [
-  ['screenshot-1-low-named-count.png', 1280, 800, 2],
+  ['screenshot-1-named.png', 1280, 800, 2],
   ['screenshot-2-category-leader.png', 1280, 800, 2],
-  ['screenshot-3-several-categories.png', 1280, 800, 2],
-  ['screenshot-4-not-in-index.png', 1280, 800, 2],
-  ['screenshot-5-search.png', 1280, 800, 2],
+  ['screenshot-3-not-in-index.png', 1280, 800, 2],
+  ['screenshot-4-search.png', 1280, 800, 2],
   ['promo-small-440x280.png', 440, 280, 2],
   ['promo-marquee-1400x560.png', 1400, 560, 2],
   ['icon-128.png', 128, 128, 6],
@@ -34,8 +33,9 @@ test('icon-128 has 96 px artwork inside 16 px of transparent padding', () => {
   for (let i = 0; i < 128; i++) {
     for (const [x, y] of [[i, 0], [i, 15], [0, i], [15, i], [i, 127], [i, 112], [127, i], [112, i]]) assert.equal(alpha(x, y), 0, `${x},${y}`);
   }
-  assert.equal(alpha(16, 16), 255);
-  assert.equal(alpha(111, 111), 255);
+  // The mark has round corners, so its edges are asked at their middle.
+  for (const [x, y] of [[64, 16], [64, 111], [16, 64], [111, 64]]) assert.equal(alpha(x, y), 255, `${x},${y}`);
+  assert.equal(alpha(16, 16), 0);
   assert.equal(alpha(64, 64), 255);
 });
 

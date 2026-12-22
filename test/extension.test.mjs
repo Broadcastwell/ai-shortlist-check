@@ -51,7 +51,7 @@ test('loads unpacked in Chrome and the popup works under the extension policy', 
   // Opened as a tab, the active tab is the extension page itself, which is not a website.
   assert.equal(state.view, 'search');
   assert.deepEqual(state.permissions, ['activeTab']);
-  assert.equal(state.version, '1.0.0');
+  assert.equal(state.version, '1.0.1');
   assert.equal(state.focused, 'q');
 
   await page.send('Input.insertText', { text: 'procore' });

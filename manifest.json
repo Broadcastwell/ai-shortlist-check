@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "AI Shortlist Check by Broadcastwell",
   "short_name": "AI Shortlist Check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "See how often ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode name the software company you are viewing.",
   "minimum_chrome_version": "123",
   "permissions": ["activeTab"],

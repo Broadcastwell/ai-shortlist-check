@@ -4,9 +4,9 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const manifest = JSON.parse(readFileSync(new URL('../manifest.json', import.meta.url)));
 
-test('Manifest V3, version 1.0.0', () => {
+test('Manifest V3, version 1.0.1', () => {
   assert.equal(manifest.manifest_version, 3);
-  assert.equal(manifest.version, '1.0.0');
+  assert.equal(manifest.version, '1.0.1');
   assert.equal(manifest.name, 'AI Shortlist Check by Broadcastwell');
   assert.ok(manifest.description.length <= 132, 'description within 132 characters');
 });
