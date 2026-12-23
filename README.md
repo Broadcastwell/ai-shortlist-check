@@ -2,7 +2,7 @@
 
 A free Chrome extension that shows the Absence Index record of the software company whose website you are viewing.
 
-Click the toolbar icon on a software company's site. If the company is one of the 286 vendors in the Absence Index (release 2026-09), you see how many of up to 150 answers from ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode named it, how often its own domain was cited, and which vendors were named most in its category. Every figure shows its base and its Wilson 95% interval, exactly as the Index publishes it. If it is your company, one click opens our free check: we ask AI engines three questions your buyers ask, and you read every answer in full. No card and no account needed. You can also search all 286 vendors from any page.
+Click the toolbar icon on a software company's site. If the company is one of the 286 vendors in the Absence Index (release 2026-09), you see how many of up to 150 answers from ChatGPT, Claude, Perplexity, Google AI Overviews and Google AI Mode named it, how often its own domain was cited, and which vendors were named most in its category. Every figure shows its base and its Wilson 95% interval, exactly as the Index publishes it. If it is your company, one click opens our free check: we ask AI engines three questions your buyers might ask. You can change each one, and you read every answer in full. No card and no account needed. You can also search all 286 vendors from any page.
 
 Observed answers on stated dates, not a ranking. This is not a judgment of product quality.
 
@@ -42,4 +42,4 @@ npm run package
 
 Code: MIT, see `LICENSE`. Data: CC BY 4.0, Broadcastwell, see `data/DATA-LICENSE.txt`. Fonts: Geist and Geist Mono under the SIL Open Font License 1.1, see `fonts/OFL.txt`.
 
-Broadcastwell is AI visibility software for companies. We ask five AI engines the questions your buyers ask, keep every answer, and write the page for each question that leaves you out. https://broadcastwell.com
+Broadcastwell is AI visibility software for companies. We ask five AI engines the questions your buyers ask, keep every answer, and write pages for questions that leave you out. https://broadcastwell.com
